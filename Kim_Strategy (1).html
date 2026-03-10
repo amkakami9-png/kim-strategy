@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kim Lockwood — Growth Strategy 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --dark: #1A1612;
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --muted: #7A6F63;
+    --accent: #8B4A3A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    background: var(--dark);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; right: -150px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,74,58,0.12) 0%, transparent 70%);
+    animation: pulse 8s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+
+  .hero-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 110px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(245,240,232,0.5);
+    margin-top: 20px;
+    margin-bottom: 50px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-line {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 60px;
+    margin-top: 50px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    margin-top: 6px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* INTRO */
+  .intro {
+    padding: 120px 40px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .intro p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--dark);
+  }
+
+  .intro p strong {
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  /* STREAMS GRID */
+  .streams {
+    padding: 60px 40px 120px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .streams-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .streams-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+
+  .streams-header h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2px;
+    background: var(--dark);
+  }
+
+  .card {
+    background: var(--cream);
+    padding: 50px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s ease;
+    cursor: default;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.4s ease;
+  }
+
+  .card:hover {
+    background: #EDE8E0;
+  }
+
+  .card:hover::before {
+    height: 100%;
+  }
+
+  .card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    color: rgba(26,22,18,0.06);
+    position: absolute;
+    top: 20px; right: 30px;
+    line-height: 1;
+    transition: color 0.4s ease;
+  }
+
+  .card:hover .card-num {
+    color: rgba(201,168,76,0.15);
+  }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .card-price {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .card-highlight {
+    margin-top: 20px;
+    padding: 14px 18px;
+    background: var(--dark);
+    color: var(--gold-light);
+    font-size: 13px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  /* ENGINE SECTION */
+  .engine {
+    background: var(--dark);
+    padding: 120px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .engine::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .engine::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.06);
+  }
+
+  .engine h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .engine h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .engine-sub {
+    font-size: 14px;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto 80px;
+  }
+
+  .flow-item {
+    text-align: center;
+    padding: 30px 24px;
+  }
+
+  .flow-icon {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin: 0 auto 16px;
+    background: rgba(201,168,76,0.05);
+  }
+
+  .flow-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--cream);
+    font-weight: 300;
+  }
+
+  .flow-sublabel {
+    font-size: 11px;
+    color: rgba(245,240,232,0.3);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .flow-arrow {
+    color: var(--gold);
+    font-size: 20px;
+    opacity: 0.5;
+    padding: 0 10px;
+  }
+
+  .engine-price {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 40px 70px;
+  }
+
+  .engine-price .big-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+
+  .engine-price .price-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    margin-top: 8px;
+    display: block;
+  }
+
+  .engine-price .price-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: rgba(245,240,232,0.5);
+    margin-top: 12px;
+    display: block;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    padding: 120px 40px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .timeline h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .timeline h2 em { font-style: italic; color: var(--gold); }
+
+  .tl-item {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 60px;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideIn 0.6s ease forwards;
+  }
+
+  .tl-item:nth-child(2) { animation-delay: 0.1s; }
+  .tl-item:nth-child(3) { animation-delay: 0.2s; }
+  .tl-item:nth-child(4) { animation-delay: 0.3s; }
+
+  @keyframes slideIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .tl-left {
+    flex-shrink: 0;
+    text-align: right;
+    width: 120px;
+  }
+
+  .tl-month {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .tl-period {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .tl-line {
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+    flex-shrink: 0;
+    align-self: stretch;
+    min-height: 80px;
+  }
+
+  .tl-content h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .tl-content p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 80px 40px;
+    text-align: center;
+  }
+
+  footer .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+
+  footer .name em { font-style: italic; color: var(--gold); }
+
+  footer .tagline {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.3);
+    margin-bottom: 40px;
+  }
+
+  footer .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 40px;
+    opacity: 0.4;
+  }
+
+  footer .credit {
+    font-size: 12px;
+    color: rgba(245,240,232,0.2);
+    letter-spacing: 1px;
+  }
+
+  footer .credit span { color: var(--gold); opacity: 0.6; }
+
+  @media (max-width: 600px) {
+    .hero-stats { gap: 30px; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+    .tl-item { flex-direction: column; gap: 20px; }
+    .tl-left { width: auto; text-align: left; }
+    .tl-line { display: none; }
+    .engine-price { padding: 30px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">Digital Growth Strategy — 2026</p>
+  <h1><em>Kim</em><br>Lockwood</h1>
+  <p class="hero-subtitle">DBT Specialist · Mental Health Expert · Future Digital Authority</p>
+  <div class="hero-line"></div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Income Streams</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">84</div>
+      <div class="stat-label">Videos / Month</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6–12</div>
+      <div class="stat-label">Months to Monetize</div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <span class="section-label">The Vision</span>
+  <p>
+    You have spent years building expertise that most therapists will <strong>never achieve</strong>. 
+    Your DBT training, your unique modalities, your clinical depth — 
+    these are not just skills. They are a <strong>digital empire waiting to be built</strong>.
+  </p>
+</section>
+
+<!-- STREAMS -->
+<section class="streams">
+  <div class="streams-header">
+    <span class="section-label">The Blueprint</span>
+    <h2>8 Ways Your Expertise<br>Becomes <em>Income</em></h2>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <span class="card-num">01</span>
+      <span class="card-icon">🏢</span>
+      <h3>Corporate Wellness Licensing</h3>
+      <span class="card-price">$5,000 – $10,000 per deal</span>
+      <p>Companies license your video library as a "Corporate Wellness Bundle" for their employees. HR departments and insurance companies pay premium rates for clinical-grade content.</p>
+      <div class="card-highlight">"Sell your expertise once — get paid by hundreds of companies."</div>
+    </div>
+
+    <div class="card">
+      <span class="card-num">02</span>
+      <span class="card-icon">💎</span>
+      <h3>The Mental Edge Membership</h3>
+      <span class="card-price">$19/month per subscriber</span>
+      <p>A monthly membership for high-performers — athletes, executives, students — who want DBT skills for emotional control and peak performance. Not therapy. A success tool.</p>
+      <div class="card-highlight">100 subscribers = $1,900/month in passive income</div>
+    </div>
+
+    <div class="card">
+      <span class="card-num">03</span>
+      <span class="card-icon">⚡</span>
+      <h3>Micro Bootcamps via Zoom</h3>
+      <span class="card-price">$99 per person</span>
+      <p>2-hour intensive workshops: "The Anxiety Reset", "TIPP Mastery", "Check the Facts Live." Teach what you already know to groups instead of individuals.</p>
+      <div class="card-highlight">50 attendees = $5,000 in one evening</div>
+    </div>
+
+    <div class="card">
+      <span class="card-num">04</span>
+      <span class="card-icon">🃏</span>
+      <h3>DBT Skill Cards</h3>
+      <span class="card-price">$25 per deck</span>
+      <p>Beautifully designed physical card decks with DBT skills (TIPP, Check the Facts, Distress Tolerance). Your 84 monthly videos become the ads for the product.</p>
+      <div class="card-highlight">"Turn content into a tangible product people keep on their desks."</div>
+    </div>
+
+    <div class="card">
+      <span class="card-num">05</span>
+      <span class="card-icon">🤖</span>
+      <h3>AI-Powered DBT Coach</h3>
+      <span class="card-price">$10–$15/month subscription</span>
+      <p>A custom AI trained on your content and clinical expertise. Available 24/7 to guide users through DBT skills while you sleep, work, or spend time with your family.</p>
+      <div class="card-highlight">1,000 subscribers = $10,000/month — fully passive</div>
+    </div>
+
+    <div class="card">
+      <span class="card-num">06</span>
+      <span class="card-icon">🎓</span>
+      <h3>DBT for Leaders Certification</h3>
+      <span class="card-price">$499 per person</span>
+      <p>An online course for managers and executives. Adds a professional credential to their LinkedIn. Record it once — sell it forever.</p>
+      <div class="card-highlight">"Your knowledge becomes an asset that works without you."</div>
+    </div>
+
+    <div class="card">
+      <span class="card-num">07</span>
+      <span class="card-icon">✉️</span>
+      <h3>Weekly Growth Newsletter</h3>
+      <span class="card-price">$5/month</span>
+      <p>A paid weekly email analyzing real-life situations through a DBT lens. Simple to produce. No filming required. Just consistent passive income from your expertise.</p>
+      <div class="card-highlight">500 subscribers = $2,500/month writing one email per week</div>
+    </div>
+
+    <div class="card">
+      <span class="card-num">08</span>
+      <span class="card-icon">🧠</span>
+      <h3>AI Company Consulting</h3>
+      <span class="card-price">$300–$500/hour</span>
+      <p>Mental health tech companies need clinical experts to validate their AI tools. Your specialized DBT training makes you the ideal consultant for the fastest-growing tech sector.</p>
+      <div class="card-highlight">"The rarest expertise commands the highest rates."</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ENGINE -->
+<section class="engine">
+  <span class="section-label" style="color: var(--gold); font-size:10px; letter-spacing:4px; text-transform:uppercase; display:block; margin-bottom:20px;">How It Works</span>
+  <h2>The <em>Content Engine</em></h2>
+  <p class="engine-sub">You record. I build everything else.</p>
+
+  <div class="flow">
+    <div class="flow-item">
+      <div class="flow-icon">🎙️</div>
+      <div class="flow-label">You Record</div>
+      <div class="flow-sublabel">1–2 hrs/month</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">
+      <div class="flow-icon">✂️</div>
+      <div class="flow-label">I Edit</div>
+      <div class="flow-sublabel">84 pro videos</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">
+      <div class="flow-icon">📱</div>
+      <div class="flow-label">We Publish</div>
+      <div class="flow-sublabel">TikTok · IG · YouTube</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">
+      <div class="flow-icon">💰</div>
+      <div class="flow-label">You Earn</div>
+      <div class="flow-sublabel">8 income streams</div>
+    </div>
+  </div>
+
+  <div class="engine-price">
+    <span class="big-price">$870</span>
+    <span class="price-label">Per Month — First Month</span>
+    <span class="price-note">The investment that powers everything above.</span>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline">
+  <h2>Your Path to <em>Monetization</em></h2>
+
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-month">1–2</div>
+      <div class="tl-period">Months</div>
+    </div>
+    <div class="tl-line"></div>
+    <div class="tl-content">
+      <h4>Foundation & Authority</h4>
+      <p>Consistent content builds your presence. People start recognizing your expertise. First followers, first engagement, first DMs asking for more.</p>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-month">3–4</div>
+      <div class="tl-period">Months</div>
+    </div>
+    <div class="tl-line"></div>
+    <div class="tl-content">
+      <h4>First Income Streams Activate</h4>
+      <p>Launch the newsletter and skill cards. Run your first Zoom bootcamp. These low-ticket offers convert warm audiences into paying customers.</p>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-month">6–8</div>
+      <div class="tl-period">Months</div>
+    </div>
+    <div class="tl-line"></div>
+    <div class="tl-content">
+      <h4>Memberships & Certifications</h4>
+      <p>Launch The Mental Edge membership and the DBT for Leaders certification. Passive income begins to stack. Corporate inquiries start arriving.</p>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-month">12+</div>
+      <div class="tl-period">Months</div>
+    </div>
+    <div class="tl-line"></div>
+    <div class="tl-content">
+      <h4>The Digital Empire</h4>
+      <p>Multiple income streams running simultaneously. Corporate licensing deals. AI coach generating passive revenue. You choose which patients to see — and how many.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="name"><em>Kim</em> Lockwood</div>
+  <div class="tagline">DBT Specialist · Mental Health Authority · Digital Pioneer</div>
+  <div class="divider"></div>
+  <div class="credit">Strategy crafted by <span>Amine El Kasmi</span> · Content & Growth Strategist</div>
+</footer>
+
+</body>
+</html>
